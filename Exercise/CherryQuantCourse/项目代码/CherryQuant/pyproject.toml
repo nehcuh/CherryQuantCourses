@@ -1,0 +1,21 @@
+[project]
+name = "cherryquant"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nehcuh", email = "curiousbull@outlook.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "akshare>=1.17.91",
+    "beautifulsoup4>=4.14.3",
+    "pytest>=9.0.2",
+    "requests>=2.32.5",
+    "schedule>=1.2.2",
+    "toml>=0.10.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"

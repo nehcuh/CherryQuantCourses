@@ -1,0 +1,2296 @@
+[trading_hours.day_only]
+description = "仅日盘交易，无夜盘"
+[[trading_hours.day_only.sessions]]
+name = "morning"
+start = "09:00"
+end = "11:30"
+
+[[trading_hours.day_only.sessions]]
+name = "afternoon"
+start = "13:30"
+end = "15:00"
+
+[trading_hours.cffex_stock_index]
+description = "中金所股指期货专用时间"
+[[trading_hours.cffex_stock_index.sessions]]
+name = "morning"
+start = "09:30"
+end = "11:30"
+
+[[trading_hours.cffex_stock_index.sessions]]
+name = "afternoon"
+start = "13:00"
+end = "15:00"
+
+[trading_hours.day_and_night_23]
+description = "夜盘交易至23:00"
+[[trading_hours.day_and_night_23.sessions]]
+name = "morning"
+start = "09:00"
+end = "11:30"
+
+[[trading_hours.day_and_night_23.sessions]]
+name = "afternoon"
+start = "13:30"
+end = "15:00"
+
+[[trading_hours.day_and_night_23.sessions]]
+name = "night"
+start = "21:00"
+end = "23:00"
+
+[trading_hours.day_and_night_01]
+description = "夜盘交易至次日01:00"
+[[trading_hours.day_and_night_01.sessions]]
+name = "morning"
+start = "09:00"
+end = "11:30"
+
+[[trading_hours.day_and_night_01.sessions]]
+name = "afternoon"
+start = "13:30"
+end = "15:00"
+
+[[trading_hours.day_and_night_01.sessions]]
+name = "night"
+start = "21:00"
+end = "01:00"
+crosses_midnight = true
+
+[trading_hours.day_and_night_0230]
+description = "夜盘交易至次日02:30"
+[[trading_hours.day_and_night_0230.sessions]]
+name = "morning"
+start = "09:00"
+end = "11:30"
+
+[[trading_hours.day_and_night_0230.sessions]]
+name = "afternoon"
+start = "13:30"
+end = "15:00"
+
+[[trading_hours.day_and_night_0230.sessions]]
+name = "night"
+start = "21:00"
+end = "02:30"
+crosses_midnight = true
+
+[exchanges.SHFE]
+name = "上海期货交易所"
+tushare_suffix = ".SHF"
+product_case = "lower"
+year_format = "4_digit"
+
+[exchanges.CZCE]
+name = "郑州商品交易所"
+tushare_suffix = ".ZCE"
+product_case = "upper"
+year_format = "3_digit"
+
+[exchanges.DCE]
+name = "大连商品交易所"
+tushare_suffix = ".DCE"
+product_case = "lower"
+year_format = "4_digit"
+
+[exchanges.CFFEX]
+name = "中国金融期货交易所"
+tushare_suffix = ".CFX"
+product_case = "upper"
+year_format = "4_digit"
+
+[exchanges.INE]
+name = "上海国际能源交易中心"
+tushare_suffix = ".INE"
+product_case = "lower"
+year_format = "4_digit"
+
+[exchanges.GFEX]
+name = "广州期货交易所"
+tushare_suffix = ".GFE"
+product_case = "lower"
+year_format = "4_digit"
+
+[exchanges.SHFE.products.ad]
+name = "铝合金"
+trading_hours = "day_only"
+
+[exchanges.SHFE.products.ag]
+name = "白银"
+trading_hours = "day_and_night_0230"
+
+[exchanges.SHFE.products.al]
+name = "铝"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.products.ao]
+name = "氧化铝"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.products.au]
+name = "黄金"
+trading_hours = "day_and_night_0230"
+
+[exchanges.SHFE.products.br]
+name = "丁二烯橡胶"
+trading_hours = "day_and_night_23"
+
+[exchanges.SHFE.products.bu]
+name = "石油沥青"
+trading_hours = "day_and_night_23"
+
+[exchanges.SHFE.products.cu]
+name = "铜"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.products.fu]
+name = "燃料油"
+trading_hours = "day_and_night_23"
+
+[exchanges.SHFE.products.hc]
+name = "热轧卷板"
+trading_hours = "day_and_night_23"
+
+[exchanges.SHFE.products.ni]
+name = "镍"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.products.op]
+name = "胶版纸"
+trading_hours = "day_only"
+
+[exchanges.SHFE.products.pb]
+name = "铅"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.products.rb]
+name = "螺纹钢"
+trading_hours = "day_and_night_23"
+
+[exchanges.SHFE.products.ru]
+name = "天然橡胶"
+trading_hours = "day_and_night_23"
+
+[exchanges.SHFE.products.sn]
+name = "锡"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.products.sp]
+name = "漂针浆"
+trading_hours = "day_and_night_23"
+
+[exchanges.SHFE.products.ss]
+name = "不锈钢"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.products.wr]
+name = "线材"
+trading_hours = "day_only"
+
+[exchanges.SHFE.products.zn]
+name = "锌"
+trading_hours = "day_and_night_01"
+
+[exchanges.SHFE.detailed_products.ad]
+multiplier = 10
+min_tick = 5.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 5.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 5.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 21235.0
+last_close_price = 21035.0
+latest_price = 21035.0
+volume = 0
+open_interest = 1
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.ag]
+multiplier = 15
+min_tick = 1.0
+long_margin_rate = 0.16
+short_margin_rate = 0.16
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 1.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1.1e-5
+close_today_fee_per_lot = 0.01
+last_settlement_price = 13473.0
+last_close_price = 13690.0
+latest_price = 13565.0
+volume = 4567
+open_interest = 1995
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.al]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 22365.0
+last_close_price = 22465.0
+latest_price = 22285.0
+volume = 67
+open_interest = 238
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.ao]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 2900.0
+last_close_price = 2890.0
+latest_price = 2892.0
+volume = 39
+open_interest = 215
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.au]
+multiplier = 1000
+min_tick = 0.02
+long_margin_rate = 0.16
+short_margin_rate = 0.16
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 20.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 20.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 970.38
+last_close_price = 973.28
+latest_price = 967.54
+volume = 888
+open_interest = 951
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.br]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 2.1e-5
+close_today_fee_per_lot = 0.01
+last_settlement_price = 10735.0
+last_close_price = 10735.0
+latest_price = 10735.0
+volume = 1
+open_interest = 5
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.bu]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.11
+short_margin_rate = 0.11
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 5.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 5.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 3068.0
+last_close_price = 3068.0
+latest_price = 3070.0
+volume = 3
+open_interest = 34
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.cu]
+multiplier = 5
+min_tick = 10.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 5.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 5.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 90730.0
+last_close_price = 91600.0
+latest_price = 90880.0
+volume = 1256
+open_interest = 4695
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.fu]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.11
+short_margin_rate = 0.11
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 1.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 2475.0
+last_close_price = 2475.0
+latest_price = 2476.0
+volume = 39
+open_interest = 157
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.hc]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 2.1e-5
+close_today_fee_per_lot = 0.01
+last_settlement_price = 3338.0
+last_close_price = 3338.0
+latest_price = 3310.0
+volume = 7
+open_interest = 45
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.ni]
+multiplier = 1
+min_tick = 10.0
+long_margin_rate = 0.1
+short_margin_rate = 0.1
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 120150.0
+last_close_price = 120100.0
+latest_price = 120170.0
+volume = 20
+open_interest = 118
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.op]
+multiplier = 40
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 5.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 5.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 4196.0
+last_close_price = 4196.0
+latest_price = 4196.0
+volume = 0
+open_interest = 1
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.pb]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 4.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 4.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 17415.0
+last_close_price = 17415.0
+latest_price = 17420.0
+volume = 7
+open_interest = 24
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.rb]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 2.1e-5
+close_today_fee_per_lot = 0.01
+last_settlement_price = 3199.0
+last_close_price = 3192.0
+latest_price = 3162.0
+volume = 64
+open_interest = 111
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.ru]
+multiplier = 10
+min_tick = 5.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 15130.0
+last_close_price = 15120.0
+latest_price = 15130.0
+volume = 1
+open_interest = 18
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.sn]
+multiplier = 1
+min_tick = 10.0
+long_margin_rate = 0.1
+short_margin_rate = 0.1
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 317550.0
+last_close_price = 316940.0
+latest_price = 316580.0
+volume = 4
+open_interest = 12
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.sp]
+multiplier = 10
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 5.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 5.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 5490.0
+last_close_price = 5472.0
+latest_price = 5440.0
+volume = 3
+open_interest = 70
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.ss]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 12905.0
+last_close_price = 12905.0
+latest_price = 12975.0
+volume = 11
+open_interest = 38
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.wr]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 4.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 4.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 3406.0
+last_close_price = 3406.0
+latest_price = 3406.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.SHFE.detailed_products.zn]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 23305.0
+last_close_price = 23345.0
+latest_price = 23210.0
+volume = 4
+open_interest = 20
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.products.AP]
+name = "苹果"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.CF]
+name = "一号棉花"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.CJ]
+name = "红枣"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.CY]
+name = "棉纱"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.FG]
+name = "玻璃"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.JR]
+name = "粳稻"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.LR]
+name = "晚籼稻"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.MA]
+name = "甲醇N"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.OI]
+name = "菜籽油"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.PF]
+name = "短纤"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.PK]
+name = "花生仁"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.PL]
+name = "丙烯"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.PM]
+name = "普通小麦"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.PR]
+name = "瓶片"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.PX]
+name = "对二甲苯"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.RI]
+name = "早籼稻"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.RM]
+name = "菜籽粕"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.RS]
+name = "油菜籽"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.SA]
+name = "纯碱"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.SF]
+name = "硅铁"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.SH]
+name = "烧碱"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.SM]
+name = "锰硅"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.SR]
+name = "白砂糖"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.TA]
+name = "精对苯二甲酸"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.products.UR]
+name = "尿素"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.WH]
+name = "优质强筋小麦"
+trading_hours = "day_only"
+
+[exchanges.CZCE.products.ZC]
+name = "动力煤N"
+trading_hours = "day_and_night_23"
+
+[exchanges.CZCE.detailed_products.AP]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.1
+short_margin_rate = 0.1
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 5.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 5.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 20.01
+last_settlement_price = 8329.0
+last_close_price = 8339.0
+latest_price = 8338.0
+volume = 5
+open_interest = 103
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.CF]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 4.31
+close_fee_rate = 1e-6
+close_fee_per_lot = 4.31
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 13920.0
+last_close_price = 13945.0
+latest_price = 13890.0
+volume = 26
+open_interest = 613
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.CJ]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 9555.0
+last_close_price = 9575.0
+latest_price = 9795.0
+volume = 3534
+open_interest = 7115
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.CY]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.15
+short_margin_rate = 0.15
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 20075.0
+last_close_price = 20075.0
+latest_price = 20075.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.FG]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.1
+short_margin_rate = 0.1
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 6.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 6.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 6.01
+last_settlement_price = 1193.0
+last_close_price = 1186.0
+latest_price = 1185.0
+volume = 156
+open_interest = 739
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.JR]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.25
+short_margin_rate = 0.25
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 2662.0
+last_close_price = 2662.0
+latest_price = 2662.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.LR]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.25
+short_margin_rate = 0.25
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 2360.0
+last_close_price = 2360.0
+latest_price = 2360.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.MA]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 2208.0
+last_close_price = 2196.0
+latest_price = 2192.0
+volume = 9
+open_interest = 100
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.OI]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 2.01
+last_settlement_price = 9350.0
+last_close_price = 9338.0
+latest_price = 9266.0
+volume = 6
+open_interest = 39
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.PF]
+multiplier = 5
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 6340.0
+last_close_price = 6340.0
+latest_price = 6340.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.PK]
+multiplier = 5
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 4.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 4.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 4.01
+last_settlement_price = 8196.0
+last_close_price = 8192.0
+latest_price = 8192.0
+volume = 5
+open_interest = 59
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.PL]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 5987.0
+last_close_price = 5987.0
+latest_price = 5987.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.PM]
+multiplier = 50
+min_tick = 1.0
+long_margin_rate = 0.4
+short_margin_rate = 0.4
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 30.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 30.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 30.01
+last_settlement_price = 3122.0
+last_close_price = 3122.0
+latest_price = 3122.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.PR]
+multiplier = 15
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 5.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 5.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 5762.0
+last_close_price = 5762.0
+latest_price = 5762.0
+volume = 0
+open_interest = 2
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.PX]
+multiplier = 5
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 6764.0
+last_close_price = 6760.0
+latest_price = 6790.0
+volume = 2
+open_interest = 7
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.RI]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.25
+short_margin_rate = 0.25
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.51
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.51
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 2.51
+last_settlement_price = 2479.0
+last_close_price = 2479.0
+latest_price = 2479.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.RM]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.51
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.51
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.51
+last_settlement_price = 2368.0
+last_close_price = 2355.0
+latest_price = 2327.0
+volume = 881
+open_interest = 1937
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.RS]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.4
+short_margin_rate = 0.4
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 2.01
+last_settlement_price = 5481.0
+last_close_price = 5481.0
+latest_price = 5481.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.SA]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000201
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000201
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000201
+close_today_fee_per_lot = 0.01
+last_settlement_price = 1298.0
+last_close_price = 1296.0
+latest_price = 1275.0
+volume = 285
+open_interest = 766
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.SF]
+multiplier = 5
+min_tick = 2.0
+long_margin_rate = 0.08
+short_margin_rate = 0.08
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 5638.0
+last_close_price = 5636.0
+latest_price = 5568.0
+volume = 3
+open_interest = 16
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.SH]
+multiplier = 30
+min_tick = 1.0
+long_margin_rate = 0.08
+short_margin_rate = 0.08
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 2488.0
+last_close_price = 2465.0
+latest_price = 2461.0
+volume = 8
+open_interest = 28
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.SM]
+multiplier = 5
+min_tick = 2.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 5926.0
+last_close_price = 5926.0
+latest_price = 5880.0
+volume = 1
+open_interest = 11
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.SR]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.06
+short_margin_rate = 0.06
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 5266.0
+last_close_price = 5248.0
+latest_price = 5258.0
+volume = 29
+open_interest = 1398
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.TA]
+multiplier = 5
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 4708.0
+last_close_price = 4702.0
+latest_price = 4684.0
+volume = 6
+open_interest = 13
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.UR]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.08
+short_margin_rate = 0.08
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 1767.0
+last_close_price = 1767.0
+latest_price = 1747.0
+volume = 18
+open_interest = 153
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.WH]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.4
+short_margin_rate = 0.4
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 30.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 30.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 30.01
+last_settlement_price = 3198.0
+last_close_price = 3198.0
+latest_price = 3198.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CZCE.detailed_products.ZC]
+multiplier = 100
+min_tick = 0.2
+long_margin_rate = 0.5
+short_margin_rate = 0.5
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 150.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 150.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 150.01
+last_settlement_price = 801.4
+last_close_price = 801.4
+latest_price = 801.4
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.products.a]
+name = "黄大豆1号"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.b]
+name = "黄大豆2号"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.bb]
+name = "胶合板"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.bz]
+name = "纯苯"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.c]
+name = "黄玉米"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.cs]
+name = "玉米淀粉"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.eb]
+name = "苯乙烯"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.eg]
+name = "乙二醇"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.fb]
+name = "纤维板"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.i]
+name = "铁矿石"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.j]
+name = "冶金焦炭"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.jd]
+name = "鸡蛋"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.jm]
+name = "焦煤"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.l]
+name = "线型低密度聚乙烯"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.l_f]
+name = "聚乙烯月均价期货"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.lg]
+name = "原木"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.lh]
+name = "生猪"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.m]
+name = "豆粕"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.p]
+name = "棕榈油"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.pg]
+name = "液化石油气"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.pp]
+name = "聚丙烯"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.pp_f]
+name = "聚丙烯月均价期货"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.rr]
+name = "粳米"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.v]
+name = "聚氯乙烯"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.products.v_f]
+name = "聚氯乙烯月均价期货"
+trading_hours = "day_only"
+
+[exchanges.DCE.products.y]
+name = "豆油"
+trading_hours = "day_and_night_23"
+
+[exchanges.DCE.detailed_products.a]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 2.01
+last_settlement_price = 4117.0
+last_close_price = 4103.0
+latest_price = 4122.0
+volume = 716
+open_interest = 4292
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.b]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 3650.0
+last_close_price = 3649.0
+latest_price = 3625.0
+volume = 11
+open_interest = 35
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.bb]
+multiplier = 500
+min_tick = 0.05
+long_margin_rate = 0.4
+short_margin_rate = 0.4
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 150.4
+last_close_price = 150.4
+latest_price = 150.4
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.bz]
+multiplier = 30
+min_tick = 1.0
+long_margin_rate = 0.08
+short_margin_rate = 0.08
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 5528.0
+last_close_price = 5528.0
+latest_price = 5528.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.c]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.21
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.21
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.21
+last_settlement_price = 2239.0
+last_close_price = 2234.0
+latest_price = 2216.0
+volume = 6079
+open_interest = 12183
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.cs]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.06
+short_margin_rate = 0.06
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.51
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.51
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.51
+last_settlement_price = 2594.0
+last_close_price = 2587.0
+latest_price = 2567.0
+volume = 18
+open_interest = 65
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.eb]
+multiplier = 5
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 6865.0
+last_close_price = 6865.0
+latest_price = 6865.0
+volume = 0
+open_interest = 4
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.eg]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 3.01
+last_settlement_price = 4030.0
+last_close_price = 4030.0
+latest_price = 4030.0
+volume = 0
+open_interest = 1
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.fb]
+multiplier = 10
+min_tick = 0.5
+long_margin_rate = 0.25
+short_margin_rate = 0.25
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 1255.5
+last_close_price = 1255.5
+latest_price = 1255.5
+volume = 0
+open_interest = 1
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.i]
+multiplier = 100
+min_tick = 0.5
+long_margin_rate = 0.11
+short_margin_rate = 0.11
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 738.5
+last_close_price = 735.0
+latest_price = 731.5
+volume = 477
+open_interest = 1749
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.j]
+multiplier = 100
+min_tick = 0.5
+long_margin_rate = 0.2
+short_margin_rate = 0.2
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000141
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000141
+close_today_fee_per_lot = 0.01
+last_settlement_price = 1822.5
+last_close_price = 1822.5
+latest_price = 1822.5
+volume = 0
+open_interest = 2
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.jd]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000151
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000151
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000151
+close_today_fee_per_lot = 0.01
+last_settlement_price = 3982.0
+last_close_price = 3988.0
+latest_price = 3999.0
+volume = 350
+open_interest = 3265
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.jm]
+multiplier = 60
+min_tick = 0.5
+long_margin_rate = 0.12
+short_margin_rate = 0.12
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 1250.5
+last_close_price = 1233.5
+latest_price = 1187.5
+volume = 89
+open_interest = 154
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.l]
+multiplier = 5
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 6830.0
+last_close_price = 6808.0
+latest_price = 6780.0
+volume = 25
+open_interest = 68
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.l_f]
+multiplier = 5
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 6765.0
+last_close_price = 6765.0
+latest_price = 6765.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.lg]
+multiplier = 90
+min_tick = 0.5
+long_margin_rate = 0.08
+short_margin_rate = 0.08
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 802.5
+last_close_price = 804.5
+latest_price = 804.5
+volume = 2
+open_interest = 125
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.lh]
+multiplier = 16
+min_tick = 5.0
+long_margin_rate = 0.08
+short_margin_rate = 0.08
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000201
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000201
+close_today_fee_per_lot = 0.01
+last_settlement_price = 13770.0
+last_close_price = 13770.0
+latest_price = 13750.0
+volume = 264
+open_interest = 5831
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.m]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.51
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.51
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.51
+last_settlement_price = 2959.0
+last_close_price = 2952.0
+latest_price = 2918.0
+volume = 4307
+open_interest = 45463
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.p]
+multiplier = 10
+min_tick = 2.0
+long_margin_rate = 0.08
+short_margin_rate = 0.08
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.51
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.51
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 2.51
+last_settlement_price = 8572.0
+last_close_price = 8586.0
+latest_price = 8604.0
+volume = 1
+open_interest = 32
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.pg]
+multiplier = 20
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 6.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 6.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 6.01
+last_settlement_price = 4185.0
+last_close_price = 4136.0
+latest_price = 4136.0
+volume = 0
+open_interest = 3
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.pp]
+multiplier = 5
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 6434.0
+last_close_price = 6408.0
+latest_price = 6378.0
+volume = 24
+open_interest = 55
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.pp_f]
+multiplier = 5
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 6388.0
+last_close_price = 6388.0
+latest_price = 6388.0
+volume = 0
+open_interest = 2
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.rr]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.06
+short_margin_rate = 0.06
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 3591.0
+last_close_price = 3591.0
+latest_price = 3590.0
+volume = 1
+open_interest = 5
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.v]
+multiplier = 5
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 4923.0
+last_close_price = 4908.0
+latest_price = 4885.0
+volume = 124
+open_interest = 279
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.v_f]
+multiplier = 5
+min_tick = 1.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 1.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 1.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 1.01
+last_settlement_price = 4757.0
+last_close_price = 4757.0
+latest_price = 4757.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.DCE.detailed_products.y]
+multiplier = 10
+min_tick = 2.0
+long_margin_rate = 0.07
+short_margin_rate = 0.07
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 2.51
+close_fee_rate = 1e-6
+close_fee_per_lot = 2.51
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 2.51
+last_settlement_price = 8008.0
+last_close_price = 8018.0
+latest_price = 7966.0
+volume = 45
+open_interest = 285
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.products.IC]
+name = "中证500指数"
+trading_hours = "cffex_stock_index"
+
+[exchanges.CFFEX.products.IF]
+name = "沪深300指数"
+trading_hours = "cffex_stock_index"
+
+[exchanges.CFFEX.products.IH]
+name = "上证50指数"
+trading_hours = "cffex_stock_index"
+
+[exchanges.CFFEX.products.IM]
+name = "中证1000指数"
+trading_hours = "cffex_stock_index"
+
+[exchanges.CFFEX.products.T]
+name = "10年期国债期货"
+trading_hours = "day_only"
+
+[exchanges.CFFEX.products.TF]
+name = "5年期国债期货"
+trading_hours = "day_only"
+
+[exchanges.CFFEX.products.TL]
+name = "30年期国债期货"
+trading_hours = "day_only"
+
+[exchanges.CFFEX.products.TS]
+name = "2年期国债期货"
+trading_hours = "day_only"
+
+[exchanges.CFFEX.detailed_products.IC]
+multiplier = 200
+min_tick = 0.2
+long_margin_rate = 0.12
+short_margin_rate = 0.12
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.4e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.4e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000231
+close_today_fee_per_lot = 0.01
+last_settlement_price = 6693.8
+last_close_price = 6701.0
+latest_price = 6748.8
+volume = 3051
+open_interest = 32861
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.detailed_products.IF]
+multiplier = 300
+min_tick = 0.2
+long_margin_rate = 0.12
+short_margin_rate = 0.12
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.4e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.4e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000231
+close_today_fee_per_lot = 0.01
+last_settlement_price = 4491.6
+last_close_price = 4487.8
+latest_price = 4522.2
+volume = 2246
+open_interest = 26501
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.detailed_products.IH]
+multiplier = 300
+min_tick = 0.2
+long_margin_rate = 0.12
+short_margin_rate = 0.12
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.4e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.4e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000231
+close_today_fee_per_lot = 0.01
+last_settlement_price = 2979.4
+last_close_price = 2974.6
+latest_price = 2993.2
+volume = 1174
+open_interest = 8419
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.detailed_products.IM]
+multiplier = 200
+min_tick = 0.2
+long_margin_rate = 0.12
+short_margin_rate = 0.12
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.4e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.4e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000231
+close_today_fee_per_lot = 0.01
+last_settlement_price = 6837.0
+last_close_price = 6846.0
+latest_price = 6897.6
+volume = 3927
+open_interest = 56264
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.detailed_products.T]
+multiplier = 10000
+min_tick = 0.005
+long_margin_rate = 0.02
+short_margin_rate = 0.02
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 107.89
+last_close_price = 107.885
+latest_price = 107.855
+volume = 961
+open_interest = 8705
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.detailed_products.TF]
+multiplier = 10000
+min_tick = 0.005
+long_margin_rate = 0.012
+short_margin_rate = 0.012
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 105.765
+last_close_price = 105.765
+latest_price = 105.73
+volume = 368
+open_interest = 4418
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.detailed_products.TL]
+multiplier = 10000
+min_tick = 0.01
+long_margin_rate = 0.035
+short_margin_rate = 0.035
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 112.74
+last_close_price = 112.67
+latest_price = 112.16
+volume = 3921
+open_interest = 17014
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.CFFEX.detailed_products.TS]
+multiplier = 20000
+min_tick = 0.002
+long_margin_rate = 0.005
+short_margin_rate = 0.005
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 3.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 3.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 102.426
+last_close_price = 102.43
+latest_price = 102.43
+volume = 261
+open_interest = 2591
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.INE.products.bc]
+name = "国际铜"
+trading_hours = "day_and_night_01"
+
+[exchanges.INE.products.ec]
+name = "SCFIS欧线"
+trading_hours = "day_only"
+
+[exchanges.INE.products.lu]
+name = "低硫燃料油"
+trading_hours = "day_and_night_23"
+
+[exchanges.INE.products.nr]
+name = "20号胶"
+trading_hours = "day_and_night_23"
+
+[exchanges.INE.products.sc]
+name = "原油"
+trading_hours = "day_and_night_0230"
+
+[exchanges.INE.detailed_products.bc]
+multiplier = 5
+min_tick = 10.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 1.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 81200.0
+last_close_price = 81200.0
+latest_price = 81200.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.INE.detailed_products.ec]
+multiplier = 50
+min_tick = 0.1
+long_margin_rate = 0.26
+short_margin_rate = 0.26
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000601
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000601
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.001201
+close_today_fee_per_lot = 0.01
+last_settlement_price = 1041.8
+last_close_price = 1040.0
+latest_price = 1029.0
+volume = 184
+open_interest = 4004
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.INE.detailed_products.lu]
+multiplier = 10
+min_tick = 1.0
+long_margin_rate = 0.11
+short_margin_rate = 0.11
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 1.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1.1e-5
+close_today_fee_per_lot = 0.01
+last_settlement_price = 3082.0
+last_close_price = 3082.0
+latest_price = 3118.0
+volume = 1
+open_interest = 1
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.INE.detailed_products.nr]
+multiplier = 10
+min_tick = 5.0
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 2.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 2.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 12395.0
+last_close_price = 12395.0
+latest_price = 12395.0
+volume = 0
+open_interest = 0
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.INE.detailed_products.sc]
+multiplier = 1000
+min_tick = 0.1
+long_margin_rate = 0.11
+short_margin_rate = 0.11
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 1e-6
+open_fee_per_lot = 20.01
+close_fee_rate = 1e-6
+close_fee_per_lot = 20.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 460.0
+last_close_price = 460.0
+latest_price = 461.6
+volume = 3
+open_interest = 11
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.GFEX.products.lc]
+name = "碳酸锂"
+trading_hours = "day_only"
+
+[exchanges.GFEX.products.pd]
+name = "钯"
+trading_hours = "day_only"
+
+[exchanges.GFEX.products.ps]
+name = "多晶硅"
+trading_hours = "day_only"
+
+[exchanges.GFEX.products.pt]
+name = "铂"
+trading_hours = "day_only"
+
+[exchanges.GFEX.products.si]
+name = "工业硅"
+trading_hours = "day_only"
+
+[exchanges.GFEX.detailed_products.lc]
+multiplier = 1
+min_tick = 20.0
+long_margin_rate = 0.11
+short_margin_rate = 0.11
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 8.1e-5
+open_fee_per_lot = 0.01
+close_fee_rate = 8.1e-5
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 92940.0
+last_close_price = 92000.0
+latest_price = 93160.0
+volume = 710
+open_interest = 7373
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.GFEX.detailed_products.pd]
+multiplier = 1000
+min_tick = 0.05
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 381.75
+last_close_price = 382.0
+latest_price = 382.1
+volume = 1
+open_interest = 67
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.GFEX.detailed_products.ps]
+multiplier = 3
+min_tick = 5.0
+long_margin_rate = 0.11
+short_margin_rate = 0.11
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 0.000101
+close_today_fee_per_lot = 0.01
+last_settlement_price = 53675.0
+last_close_price = 53125.0
+latest_price = 51955.0
+volume = 60
+open_interest = 870
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.GFEX.detailed_products.pt]
+multiplier = 1000
+min_tick = 0.05
+long_margin_rate = 0.09
+short_margin_rate = 0.09
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 440.6
+last_close_price = 443.35
+latest_price = 441.85
+volume = 23
+open_interest = 778
+update_time = "2025-12-08 10:07:51"
+
+[exchanges.GFEX.detailed_products.si]
+multiplier = 5
+min_tick = 5.0
+long_margin_rate = 0.1
+short_margin_rate = 0.1
+long_margin_per_lot = 0.0
+short_margin_per_lot = 0.0
+open_fee_rate = 0.000101
+open_fee_per_lot = 0.01
+close_fee_rate = 0.000101
+close_fee_per_lot = 0.01
+close_today_fee_rate = 1e-6
+close_today_fee_per_lot = 0.0
+last_settlement_price = 8920.0
+last_close_price = 8915.0
+latest_price = 8710.0
+volume = 41
+open_interest = 120
+update_time = "2025-12-08 10:07:51"
