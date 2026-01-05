@@ -19,7 +19,7 @@ def test_date_to_int_accepts_multiple_formats():
 
 def test_date_to_int_invalid_raises():
     with pytest.raises(ValueError):
-        date_to_int("20240230")  # invalid date
+        _ = date_to_int("20240230")  # invalid date
 
 
 def test_int_to_date_str_and_back():

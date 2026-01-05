@@ -1,0 +1,44 @@
+# CherryQuant 全局配置（项目级默认）
+#
+# 加载优先级：
+# 1) ~/.config/cherryquant/config.toml  （用户级，优先级最高）
+# 2) ./config/config.toml               （项目级，作为默认示范）
+# 3) 代码默认值                          （当以上两者都不存在时）
+#
+# 说明：
+# - 本文件建议提交到版本库，作为“可运行的默认配置 + 教学示范”。
+# - 用户私密信息（API Key/密码）应放在用户级配置文件里，不要写入仓库。
+
+[app]
+name = "CherryQuant"
+version = "0.1.0"
+environment = "development"
+log_level = "INFO"
+
+[ai]
+provider = "openai"
+model = "gpt-4o"
+# api_key = "sk-xxxxxxxx"  # 建议放到 ~/.config/cherryquant/config.toml
+# base_url = "https://api.openai.com/v1"  # 可选
+temperature = 0.7
+# max_output_tokens = 2048
+
+[mongo]
+uri = "mongodb://localhost:27017/cherryquant"
+db = "cherryquant"
+
+[data_source.tushare]
+# token = "your-tushare-token"  # 建议放到 ~/.config/cherryquant/config.toml
+
+[data_source.goldminer]
+# app_id = "your-app-id"
+# app_secret = "your-app-secret"
+
+# [ctp]
+# broker_id = "9999"
+# investor_id = "123456"
+# password = "your_password"
+# trade_front = "tcp://..."
+# market_front = "tcp://..."
+
+# prompts_dir = "config/prompts"  # 可选：Prompt 文件目录

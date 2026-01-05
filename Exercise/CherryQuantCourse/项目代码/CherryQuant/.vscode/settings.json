@@ -4,7 +4,10 @@
         "cherryquant",
         "CZCE",
         "GFEX",
+        "goldminer",
+        "pretrade",
         "SHFE",
-        "tushare"
+        "tushare",
+        "YYYYMMDDHHMM"
     ]
 }

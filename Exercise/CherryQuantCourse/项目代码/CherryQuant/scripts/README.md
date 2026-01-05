@@ -171,3 +171,20 @@ uv run python scripts/schedule_update.py --crontab 08:00
 3. 脚本应该生成更新报告
 4. 脚本应该能够处理异常情况并提供有意义的错误信息
 5. 新脚本应在此 README 中添加说明
+
+---
+
+### 3. benchmark_write_performance.py
+
+**功能**：对比 `update_one` 单条写入 vs `bulk_write` 批量写入的性能（用于第04课 bulk_write 教学验证）。
+
+**使用方法**：
+
+```bash
+.venv/bin/python scripts/benchmark_write_performance.py
+```
+
+**注意事项**：
+
+- 需要本地 MongoDB 可用
+- 使用独立集合 `klines_benchmark`，脚本结束会自动 `drop()` 清理

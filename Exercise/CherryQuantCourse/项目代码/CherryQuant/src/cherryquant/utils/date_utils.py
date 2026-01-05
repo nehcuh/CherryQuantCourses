@@ -4,19 +4,80 @@
 提供交易日判断、日期转换等功能
 """
 
+from __future__ import annotations
+
 import datetime
 from functools import lru_cache
 from typing import Any
+from collections.abc import AsyncIterator
 
 # 日期类型别名，提高代码可读性
 DateLike = str | int | datetime.date | datetime.datetime | None
 
 
+def _normalize_to_datetime(
+    date: DateLike, require_valid: bool = True
+) -> datetime.datetime:
+    """
+    统一将各种日期格式规范化为 datetime 对象
+
+    Args:
+        date: 需要规范化的日期
+        require_valid: 是否需要验证日期有效性
+
+    Returns:
+        datetime.datetime 对象
+
+    Raises:
+        ValueError: 日期格式无效（当 require_valid=True 时）
+    """
+    # None -> 今天
+    if date is None:
+        return datetime.datetime.combine(datetime.date.today(), datetime.time.min)
+
+    # datetime -> 直接返回
+    if isinstance(date, datetime.datetime):
+        return date
+
+    # date -> datetime
+    if isinstance(date, datetime.date):
+        return datetime.datetime.combine(date, datetime.time.min)
+
+    # int -> datetime
+    if isinstance(date, int):
+        date_str = str(date)[:8]  # 取前8位 YYYYMMDD
+        if require_valid:
+            try:
+                return datetime.datetime.strptime(date_str, "%Y%m%d")
+            except ValueError as e:
+                raise ValueError(f"Invalid date integer '{date}': {str(e)}") from e
+        else:
+            # 快速模式：不验证，直接构造（风险：可能创建无效日期）
+            year = int(date_str[:4])
+            month = int(date_str[4:6])
+            day = int(date_str[6:8])
+            return datetime.datetime(year, month, day)
+
+    # str -> datetime
+    # 移除常见分隔符
+    date_str = date.replace("-", "").replace("/", "").replace(".", "").strip()
+
+    if require_valid:
+        try:
+            return datetime.datetime.strptime(date_str[:8], "%Y%m%d")
+        except ValueError as e:
+            raise ValueError(f"Invalid date string '{date}': {str(e)}") from e
+    else:
+        # 快速模式
+        year = int(date_str[:4])
+        month = int(date_str[4:6])
+        day = int(date_str[6:8])
+        return datetime.datetime(year, month, day)
+
+
 def date_to_int(date: DateLike, validate: bool = True) -> int:
     """
     将日期转换为整数格式 (YYYYMMDD)
-    注意：如果需要切换高性能模式，可以将 validate 设置为 False,
-        这样不会校验日期有效性，只会返回 YYYYMMDD 格式日期
 
     支持的输入格式：
     - None: 返回今天的日期
@@ -27,12 +88,13 @@ def date_to_int(date: DateLike, validate: bool = True) -> int:
 
     Args:
         date: 需要转换的日期
+        validate: 是否验证日期有效性（默认 True）
 
     Returns:
         int: 整数格式的日期，如 20240126
 
     Raises:
-        ValueError: 日期格式无效或日期值不合法
+        ValueError: 日期格式无效或日期值不合法（当 validate=True 时）
 
     Examples:
         >>> date_to_int("2024-01-26")
@@ -42,41 +104,8 @@ def date_to_int(date: DateLike, validate: bool = True) -> int:
         >>> date_to_int(datetime.date(2024, 1, 26))
         20240126
     """
-    if date is None:
-        return int(datetime.date.today().strftime("%Y%m%d"))
-
-    # 处理整数类型
-    # YYYYMMDD
-    # YYYYMMDDHHmmss
-    # YYYYMMDDHHmmssSSSSSS
-    if isinstance(date, int):
-        if not validate:
-            if 1 <= date // 10000000 <= 2:  # 硬编码，目前只考虑 1000 - 2999 年范围
-                return date
-            return int(str(date)[:8])  # YYYYMMDD
-        else:
-            date_str = str(date)[:8]
-            try:
-                _ = datetime.datetime.strptime(date_str, "%Y%m%d")
-                return int(date_str)
-            except ValueError as e:
-                raise ValueError(f"Invalid date string '{date}': {str(e)}") from e
-
-    # 处理 datetime 对象
-    if isinstance(date, datetime.datetime):
-        return int(date.strftime("%Y%m%d"))
-
-    # 处理 date 对象
-    if isinstance(date, datetime.date):
-        return int(date.strftime("%Y%m%d"))
-
-    # str 类型移除所有分隔符（支持 '-', '/', '.' 等）
-    date_str = date.replace("-", "").replace("/", "").replace(".", "").strip()
-    try:
-        _ = datetime.datetime.strptime(date_str, "%Y%m%d")
-        return int(date_str)
-    except ValueError as e:
-        raise ValueError(f"Invalid date string '{date}': {str(e)}") from e
+    dt = _normalize_to_datetime(date, require_valid=validate)
+    return int(dt.strftime("%Y%m%d"))
 
 
 def int_to_date_str(date_int: int, format: str = "%Y-%m-%d") -> str:
@@ -120,40 +149,11 @@ def date_to_str(date: DateLike, format: str = "%Y-%m-%d") -> str:
         >>> date_to_str(20240126, "%Y/%m/%d")
         '2024/01/26'
     """
-    if date is None:
-        return datetime.date.today().strftime(format)
-
-    # 直接处理 datetime 对象
-    if isinstance(date, datetime.datetime):
-        return date.strftime(format)
-
-    # 直接处理 date 对象
-    if isinstance(date, datetime.date):
-        return date.strftime(format)
-
-    # 处理整数和字符串：先转换为 date 对象
-    try:
-        if isinstance(date, int):
-            return datetime.datetime.strptime(str(date)[:8], "%Y%m%d").strftime(format)
-
-        # str 格式，尝试多种格式
-        date_clean = date.replace("-", "").replace("/", "").replace(".", "").strip()
-        try:
-            if len(date_clean) == 8:
-                dt = datetime.datetime.strptime(date_clean, "%Y%m%d")
-            else:
-                # 尝试直接解析
-                dt = datetime.datetime.fromisoformat(date.replace("/", "-"))
-        except:  # noqa: E722
-            raise ValueError(f"Unsupported date type: {type(date).__name__}")
-
-    except (ValueError, TypeError) as e:
-        raise ValueError(f"Failed to convert date '{date}' to string: {str(e)}") from e
-
+    dt = _normalize_to_datetime(date, require_valid=True)
     return dt.strftime(format)
 
 
-def util_make_date_stamp(cursor_date: DateLike = None) -> int:
+def make_date_timestamp(cursor_date: DateLike = None) -> int:
     """将日期转换为 Unix 时间戳
 
     将指定格式的日期转换为 Unix 时间戳（毫秒级精度）。
@@ -170,25 +170,15 @@ def util_make_date_stamp(cursor_date: DateLike = None) -> int:
         ValueError: 日期格式无效
 
     Examples:
-        >>> util_make_date_stamp("2024-01-26")
+        >>> make_date_timestamp("2024-01-26")
         1706227200000
-        >>> util_make_date_stamp(20240126)
+        >>> make_date_timestamp(20240126)
         1706227200000
     """
-    if cursor_date is None:
-        dt = datetime.datetime.combine(datetime.date.today(), datetime.time.min)
-    elif isinstance(cursor_date, datetime.datetime):
-        # 取日期部分，时间设为 00:00:00
-        dt = datetime.datetime.combine(cursor_date.date(), datetime.time.min)
-    elif isinstance(cursor_date, datetime.date):
-        dt = datetime.datetime.combine(cursor_date, datetime.time.min)
-    else:
-        # 对于整数和字符串，先转换为整数日期，再转为 datetime
-        date_int = date_to_int(cursor_date)
-        date_str = str(date_int)
-        dt = datetime.datetime.strptime(date_str, "%Y%m%d")
-
-    # 返回毫秒级时间戳（课程标准）
+    dt = _normalize_to_datetime(cursor_date, require_valid=True)
+    # 确保时间部分为 00:00:00
+    dt = datetime.datetime.combine(dt.date(), datetime.time.min)
+    # 返回毫秒级时间戳
     return int(dt.timestamp() * 1000)
 
 

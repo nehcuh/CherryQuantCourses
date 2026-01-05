@@ -12,8 +12,8 @@ from cherryquant.utils.exchange_utils import (
 def test_get_exchange_info_returns_details():
     info = get_exchange_info("SHFE")
     assert info is not None
-    assert info["name"] == "上海期货交易所"
-    assert "rb" in info["products"]
+    assert info.name == "上海期货交易所"
+    assert "rb" in info.products
 
 
 def test_trading_time_day_session_and_night_session():
@@ -39,6 +39,6 @@ def test_is_trading_time_requires_time_portion():
 
 def test_get_trading_time_info_template_exists():
     tpl = get_trading_time_info("day_and_night_0230")
-    assert tpl["sessions"]  # 非空
-    names = {s["name"] for s in tpl["sessions"]}
+    assert tpl.sessions  # 非空
+    names = {s.name for s in tpl.sessions}
     assert {"morning", "afternoon", "night"} <= names

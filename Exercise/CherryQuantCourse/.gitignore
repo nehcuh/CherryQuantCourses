@@ -1,0 +1,98 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.lnk
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Environments
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# UV package manager
+.uv/
+uv.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+*.env
+secrets/
+credentials.json
+
+# Data files
+data/*.csv
+data/*.parquet
+data/*.h5
+data/*.pkl
+data/*.pickle
+!data/.gitkeep
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+cache/
+*.cache
+*.bak
+*.backup
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Ruff
+.ruff_cache/
+
+# Exclude parent directories and other projects
+../
+*~

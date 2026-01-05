@@ -1,7 +1,11 @@
-import datetime
+from __future__ import annotations
 
-from .config_loader import FUTURES_CONFIG
-from .futures_structure import ExchangeInfo, ProductDetail, TradingHoursTemplate
+import datetime
+from typing import Literal
+from collections.abc import AsyncIterator
+
+from ..config.futures_loader import FuturesConfigManager, get_futures_config_manager
+from ..config.futures_models import ExchangeInfo, TradingHoursTemplate
 
 
 
@@ -15,33 +19,17 @@ def get_exchange_info(exchange: str) -> ExchangeInfo | None:
     Returns:
         包含交易所基础信息，找不到返回None
     """
-    config = FUTURES_CONFIG
-
-    # 遍历所有交易所查找品种
-    detailed_products: dict[str, ProductDetail] = dict()
-    if exchange in config["exchanges"]:
-        for product, _product_info in config["exchanges"][exchange]["products"].items():
-            detailed_products[product] = config["exchanges"][exchange][
-                "detailed_products"
-            ][product]
-        return {
-            "name": config["exchanges"][exchange]["name"],
-            "tushare_suffix": config["exchanges"][exchange]["tushare_suffix"],
-            "product_case": config["exchanges"][exchange]["product_case"],
-            "year_format": config["exchanges"][exchange]["year_format"],
-            "products": config["exchanges"][exchange]["products"],
-            "detailed_products": detailed_products,
-        }
-    return None
+    config_mgr: FuturesConfigManager = get_futures_config_manager()
+    return config_mgr.get_exchange_info(exchange)
 
 
 def get_trading_time_info(trading_time: str) -> TradingHoursTemplate:
     """获取交易时间"""
-    config = FUTURES_CONFIG
-    if trading_time in config["trading_hours"]:
-        return config["trading_hours"][trading_time]
-    else:
+    config_mgr = get_futures_config_manager()
+    trading_hours = config_mgr.get_trading_hours(trading_time)
+    if trading_hours is None:
         raise ValueError(f"Invalid trading time: {trading_time}")
+    return trading_hours
 
 
 def _find_product_trading_hours(product: str) -> TradingHoursTemplate:
@@ -50,12 +38,14 @@ def _find_product_trading_hours(product: str) -> TradingHoursTemplate:
 
     支持大小写差异：配置里标注 product_case（upper/lower），函数按规则规范化后匹配。
     """
-    config = FUTURES_CONFIG
-    for exchange, info in config["exchanges"].items():
-        case_rule = info.get("product_case", "lower")
+    config_mgr = get_futures_config_manager()
+    config = config_mgr.config
+    
+    for info in config.exchanges.values():
+        case_rule = info.product_case
         normalized = product.upper() if case_rule == "upper" else product.lower()
-        if normalized in info["products"]:
-            template_key = info["products"][normalized]["trading_hours"]
+        if normalized in info.products:
+            template_key = info.products[normalized].trading_hours
             return get_trading_time_info(template_key)
     raise ValueError(f"Unknown product code: {product}")
 
@@ -86,10 +76,10 @@ def is_trading_time(product: str, check_time: datetime.datetime | None = None) -
         hour, minute = map(int, time_str.split(":"))
         return datetime.time(hour=hour, minute=minute)
 
-    for session in trading_hours["sessions"]:
-        start_time = _parse_time(session["start"])
-        end_time = _parse_time(session["end"])
-        crosses_midnight = session.get("crosses_midnight", False)
+    for session in trading_hours.sessions:
+        start_time = _parse_time(session.start)
+        end_time = _parse_time(session.end)
+        crosses_midnight = session.crosses_midnight
 
         start_dt = datetime.datetime.combine(dt.date(), start_time)
         end_dt = datetime.datetime.combine(dt.date(), end_time)
@@ -127,22 +117,29 @@ def _normalize_datetime(value: datetime.datetime | datetime.date | int | str | N
         if len(digits) == 14:  # YYYYMMDDHHMMSS
             return datetime.datetime.strptime(digits, "%Y%m%d%H%M%S")
         raise ValueError(
-            "int check_time must be YYYYMMDDHHMM or YYYYMMDDHHMMSS, got "
-            f"{value}"
+            f"int check_time must be YYYYMMDDHHMM or YYYYMMDDHHMMSS, got {value}"
         )
-    if isinstance(value, str):
-        try:
-            dt = datetime.datetime.fromisoformat(value.replace("/", "-"))
-        except ValueError as exc:
-            raise ValueError(
-                "str check_time must include time information, e.g. "
-                "'2024-01-02 22:00' or '20240102T220000'"
-            ) from exc
+    s = value.strip()
+    if not s:
+        raise ValueError("str check_time must not be empty")
 
-        # 如果字符串只有日期（00:00:00），视为无效
-        if dt.time() == datetime.time():
-            raise ValueError(
-                "str check_time must include time information, got date-only input"
-            )
-        return dt
-    raise TypeError(f"Unsupported check_time type: {type(value).__name__}")
+    # 支持紧凑格式：YYYYMMDDTHHMM / YYYYMMDDTHHMMSS
+    if len(s) == 13 and s[8] in {"T", "t"} and s[:8].isdigit() and s[9:].isdigit():
+        return datetime.datetime.strptime(s.upper(), "%Y%m%dT%H%M")
+    if len(s) == 15 and s[8] in {"T", "t"} and s[:8].isdigit() and s[9:].isdigit():
+        return datetime.datetime.strptime(s.upper(), "%Y%m%dT%H%M%S")
+
+    # ISO / 常见分隔符格式
+    try:
+        dt = datetime.datetime.fromisoformat(s.replace("/", "-"))
+    except ValueError as exc:
+        raise ValueError(
+            "str check_time must include time information, e.g. '2024-01-02 22:00' or '20240102T220000'"
+        ) from exc
+
+    # 如果字符串只有日期（00:00:00），视为无效
+    if dt.time() == datetime.time():
+        raise ValueError(
+            "str check_time must include time information, got date-only input"
+        )
+    return dt

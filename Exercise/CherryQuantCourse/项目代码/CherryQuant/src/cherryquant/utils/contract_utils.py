@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 import re
-from .futures_structure import ContractInfo
-from .config_loader import FUTURES_CONFIG
+from typing import Literal
+from ..config.futures_models import ContractInfo
+from ..config.futures_loader import get_futures_config_manager
 
 
 # 特殊合约标识符
@@ -71,7 +74,8 @@ def parse_contract(contract_code: str) -> ContractInfo:
             'contract_month': '501'
         }
     """
-    config = FUTURES_CONFIG
+    config_mgr = get_futures_config_manager()
+    config = config_mgr.config
     # 1. 分离合约代码和交易所
     if "." in contract_code:
         contract, exchange = contract_code.split(".")
@@ -119,22 +123,30 @@ def parse_contract(contract_code: str) -> ContractInfo:
             else:
                 raise ValueError(f"合约格式错误：{contract}, 月份代码应为4位")
 
-    # 3. 获取品种
-    _product = config["exchanges"][exchange]["products"]
-    name = _product[product]["name"] if _product else "未知品种"
-    trading_hours = _product[product]["trading_hours"] if _product else "未知交易时间"
+    # 3. 获取品种信息
+    exchange_info = config.exchanges.get(exchange)
+    if exchange_info is None:
+        raise ValueError(f"未知交易所：{exchange}")
+
+    # 按交易所配置归一化品种大小写，保证查表稳定
+    case_rule = exchange_info.product_case
+    normalized_product = product.upper() if case_rule == "upper" else product.lower()
+
+    product_info = exchange_info.products.get(normalized_product)
+    name = product_info.name if product_info else "未知品种"
+    trading_hours = product_info.trading_hours if product_info else "未知交易时间"
 
     # 4. 返回解析结果
-    return {
-        "product": product,
-        "year": year,
-        "month": month,
-        "exchange": exchange,
-        "name": name,
-        "full_code": contract_code,
-        "contract_month": month_code,
-        "trading_hours": trading_hours,
-    }
+    return ContractInfo(
+        product=normalized_product,
+        year=year,
+        month=month,
+        exchange=exchange,
+        name=name,
+        full_code=contract_code,
+        contract_month=month_code,
+        trading_hours=trading_hours,
+    )
 
 
 def is_main_contract(contract_code: str) -> bool:
